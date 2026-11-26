@@ -13,6 +13,7 @@ from templates.meusservicosui import MeusServicosUI
 from templates.confirmarservicoui import ConfirmarServicoUI
 from templates.alterarsenhaui import AlterarSenhaUI
 from templates.listarhorariosnaoconfirmadoshojeui import ListarHorariosNaoConfirmadosHojeUI
+from templates.mostraragendasemanaui import MostrarAgendaSemanaUI
 from templates.listaragendaclienteui import ListarAgendaClienteUI
 from service import Service
 import streamlit as st
@@ -35,7 +36,7 @@ class IndexUI:
     def menu_cliente():
         op = st.sidebar.selectbox(
             "Menu",
-            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Alterar Senha"]
+            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Alterar Senha", "Agenda da Semana"]
         )
 
         if op == "Meus Dados":
@@ -49,6 +50,10 @@ class IndexUI:
         
         if op == "Alterar Senha":
             AlterarSenhaUI.main()
+
+        if op == "AGENDA DA SEMANA":
+            MostrarAgendaSemanaUI.main()
+
 
     def menu_profissional():
         op = st.sidebar.selectbox(
