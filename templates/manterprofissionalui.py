@@ -52,14 +52,13 @@ class ManterProfissionalUI:
             foto = st.file_uploader(
             "ESCOLHA UMA NOVA FOTO",
             type=["jpg", "jpeg", "png"],
-            key="foto_profissional_atualizar"
-        )
-        if foto:
-            st.image(foto, width=150)
-        elif op.get_foto():
-            st.image(op.get_foto(), width=150)
-        else:
-            st.write("Nenhuma foto cadastrada")
+            key="foto_profissional_atualizar")
+            if foto:
+                st.image(foto, width=150)
+            elif op.get_foto():
+                st.image(op.get_foto(), width=150)
+            else:
+                st.write("Nenhuma foto cadastrada")
 
             
         if st.button("Atualizar"):
