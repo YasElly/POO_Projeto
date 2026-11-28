@@ -122,7 +122,7 @@ class IndexUI:
             ListarHorariosNaoConfirmadosHojeUI.main()
 
         if op == "Agenda da Semana":
-            ListarAgendaClienteUI.main()
+            MostrarAgendaSemanaUI.main()
 
         if op == "Totalizar atendimentos dos profissionais":
             TotalizarAtendimentosProfissionaisUI.main()

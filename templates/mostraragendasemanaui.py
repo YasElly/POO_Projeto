@@ -1,19 +1,14 @@
-
 import streamlit as st
 import pandas as pd
 from service import Service
 
 class MostrarAgendaSemanaUI:
     def main():
-        st.header("AGENDA DA SEMANA")
+        st.header("Agenda da Semana")
         horarios = Service.horario_agenda_semana()
         if len(horarios) == 0:
-            st.info("Não existem horários agendados para esta semana.")
+            st.write("Nenhum horário agendado para os próximos sete dias")
         else:
             df = pd.DataFrame(horarios)
-            st.subheader("Próximos sete dias")
-            st.dataframe(
-                df,
-                use_container_width=True,
-                hide_index=True
-            )
+            st.subheader("Horários agendados")
+            st.dataframe(df)

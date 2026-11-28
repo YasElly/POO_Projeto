@@ -35,7 +35,11 @@ class MeusServicosUI:
                 dic.append({
                     "id": obj.get_id(),
                     "data": obj.get_data(),
-                    "confirmado": obj.get_confirmado(),
+                    "situação": (
+                        "Confirmado" if obj.get_confirmado()
+                        else "Aguardando confirmação" if obj.get_id_cliente() not in [None, 0]
+                        else "Livre"
+                    ),
                     "serviço": servico,
                     "profissional": profissional
                 })

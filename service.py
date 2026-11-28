@@ -134,6 +134,42 @@ class Service:
     def horario_listar_id(id):
         return HorarioDAO().listar_id(id)
 
+
+    @staticmethod
+    def horario_agenda_semana():
+        hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+        inicio = datetime.combine(hoje, datetime.min.time())
+        fim = inicio + timedelta(days=7)
+        clientes = {
+            c.get_id(): c
+            for c in Service.cliente_listar()
+        }
+        servicos = {
+            s.get_id(): s
+            for s in Service.servico_listar()
+        }
+        profissionais = {
+            p.get_id(): p
+            for p in Service.profissional_listar()
+        }
+        resultado = []
+        for h in Service.horario_listar():
+            if inicio <= h.get_data() < fim \
+            and h.get_id_cliente() not in [None, 0]:
+                cliente = clientes.get(h.get_id_cliente())
+                servico = servicos.get(h.get_id_servico())
+                profissional = profissionais.get(h.get_id_profissional())
+
+                resultado.append({
+                    "ID": h.get_id(),
+                    "Data": h.get_data().strftime("%d/%m/%Y"),
+                    "Hora": h.get_data().strftime("%H:%M"),
+                    "Cliente": cliente.get_nome() if cliente else "Não encontrado",
+                    "Serviço": servico.get_descricao() if servico else "Não encontrado",
+                    "Profissional": profissional.get_nome() if profissional else "Não encontrado"
+                })
+        return resultado
+    
     @staticmethod
     def _validar_horario_unico(data, id_profissional, id=None):
         if id_profissional in [None, 0]:

@@ -3,7 +3,6 @@ from service import Service
 
 
 class RegistrarAtendimentoUI:
-
     @staticmethod
     def main():
         st.header("Registrar Atendimento")
