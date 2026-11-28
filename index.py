@@ -101,7 +101,7 @@ class IndexUI:
                 "Profissionais",
                 "Horários não confirmados de hoje",
                 "Agenda da Semana",
-                "Agenda de Cliente"
+                "Agenda de Cliente",
                 "Totalizar atendimentos dos profissionais",
                 "Alterar Senha"
             ]
