@@ -2,9 +2,9 @@ import streamlit as st
 import pandas as pd
 from service import Service
 
-class VisualizarMeusServicosUI:
+class VisualizarMinhaAgendaUI:
     def main():
-        st.header('Meus Serviços')
+        st.header('Minha Agenda')
         horarios = Service.horario_visualizar_minha_agenda()
         if len(horarios) == 0: st.write("Nenhum horário cadastrado")
         else:

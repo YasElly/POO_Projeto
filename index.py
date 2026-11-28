@@ -39,7 +39,7 @@ class IndexUI:
     def menu_cliente():
         op = st.sidebar.selectbox(
             "Menu",
-            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Alterar Senha", "Agenda da Semana"]
+            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Alterar Senha"]
         )
 
         if op == "Meus Dados":
@@ -54,8 +54,6 @@ class IndexUI:
         if op == "Alterar Senha":
             AlterarSenhaUI.main()
 
-        if op == "AGENDA DA SEMANA":
-            MostrarAgendaSemanaUI.main()
 
 
     def menu_profissional():
@@ -102,7 +100,7 @@ class IndexUI:
                 "Horários",
                 "Profissionais",
                 "Horários não confirmados de hoje",
-                "Agenda do Cliente",
+                "Agenda da Semana",
                 "Totalizar atendimentos dos profissionais",
                 "Alterar Senha"
             ]
@@ -123,7 +121,7 @@ class IndexUI:
         if op == "Horários não confirmados de hoje":
             ListarHorariosNaoConfirmadosHojeUI.main()
 
-        if op == "Agenda de cliente":
+        if op == "Agenda da Semana":
             ListarAgendaClienteUI.main()
 
         if op == "Totalizar atendimentos dos profissionais":

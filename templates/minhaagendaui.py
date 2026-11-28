@@ -4,8 +4,8 @@ from service import Service
 
 class MinhaAgendaUI:
     def main():
-        st.header("MINHA AGENDA")
-        horarios = Service.horario_visualizar_minha_agenda(st.session_state["usuario_id"])
+        st.header("Minha Agenda")
+        horarios = Service.horario_listar_profissional(st.session_state["usuario_id"])
         if len(horarios) == 0: st.write("Nenhum horário cadastrado")
         else:
             dic = []

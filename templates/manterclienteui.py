@@ -24,7 +24,7 @@ class ManterClienteUI:
         email = st.text_input("Informe o e-mail")
         fone = st.text_input("Informe o fone")
         senha = st.text_input("Informe a senha", type="password")
-        foto = st.file_uploader("ESCOLHA A FOTO DO CLIENTE",
+        foto = st.file_uploader("Escolha a foto do cliente",
             type=["jpg", "jpeg", "png"],
             key="foto_cliente_novo")
         if foto:
@@ -47,7 +47,7 @@ class ManterClienteUI:
             email = st.text_input("Novo e-mail", op.get_email())
             fone = st.text_input("Novo fone", op.get_fone())
             senha = st.text_input("Nova senha", op.get_senha(), type="password")
-            foto = st.file_uploader("ESCOLHA UMA NOVA FOTO",
+            foto = st.file_uploader("Escolha uma nova foto",
             type=["jpg", "jpeg", "png"],
             key="foto_cliente_atualizar")
             if foto:
