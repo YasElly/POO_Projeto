@@ -101,6 +101,7 @@ class IndexUI:
                 "Profissionais",
                 "Horários não confirmados de hoje",
                 "Agenda da Semana",
+                "Agenda de Cliente"
                 "Totalizar atendimentos dos profissionais",
                 "Alterar Senha"
             ]
@@ -123,6 +124,9 @@ class IndexUI:
 
         if op == "Agenda da Semana":
             MostrarAgendaSemanaUI.main()
+
+        if op == "Agenda de Cliente":
+            ListarAgendaClienteUI.main()
 
         if op == "Totalizar atendimentos dos profissionais":
             TotalizarAtendimentosProfissionaisUI.main()
