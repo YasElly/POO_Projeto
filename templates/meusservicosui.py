@@ -5,7 +5,6 @@ from service import Service
 class MeusServicosUI:
     def main():
         st.header("Meus Serviços")
-
         # Busca somente os horários pertencentes ao cliente logado.
         horarios = Service.horario_listar_cliente(
             st.session_state["usuario_id"]

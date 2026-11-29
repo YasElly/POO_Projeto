@@ -1,16 +1,12 @@
-
 import streamlit as st
 import pandas as pd
 from datetime import date
 from service import Service
 
-
 class TotalizarAtendimentosProfissionaisUI:
-
     @staticmethod
     def main():
         st.header("Totalizar Atendimentos dos Profissionais")
-
         with st.form("form_totalizar_profissionais"):
             col1, col2 = st.columns(2)
 

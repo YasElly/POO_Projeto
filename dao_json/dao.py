@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-#uuvvyvvgg
+
 class DAO(ABC):
     def __init__(self, arquivo):
         self.__arquivo = arquivo
