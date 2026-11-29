@@ -134,6 +134,42 @@ class Service:
     def horario_listar_id(id):
         return HorarioDAO().listar_id(id)
 
+
+    @staticmethod
+    def horario_agenda_semana():
+        hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+        inicio = datetime.combine(hoje, datetime.min.time())
+        fim = inicio + timedelta(days=7)
+        clientes = {
+            c.get_id(): c
+            for c in Service.cliente_listar()
+        }
+        servicos = {
+            s.get_id(): s
+            for s in Service.servico_listar()
+        }
+        profissionais = {
+            p.get_id(): p
+            for p in Service.profissional_listar()
+        }
+        resultado = []
+        for h in Service.horario_listar():
+            if inicio <= h.get_data() < fim \
+            and h.get_id_cliente() not in [None, 0]:
+                cliente = clientes.get(h.get_id_cliente())
+                servico = servicos.get(h.get_id_servico())
+                profissional = profissionais.get(h.get_id_profissional())
+
+                resultado.append({
+                    "ID": h.get_id(),
+                    "Data": h.get_data().strftime("%d/%m/%Y"),
+                    "Hora": h.get_data().strftime("%H:%M"),
+                    "Cliente": cliente.get_nome() if cliente else "Não encontrado",
+                    "Serviço": servico.get_descricao() if servico else "Não encontrado",
+                    "Profissional": profissional.get_nome() if profissional else "Não encontrado"
+                })
+        return resultado
+    
     @staticmethod
     def _validar_horario_unico(data, id_profissional, id=None):
         if id_profissional in [None, 0]:
@@ -381,7 +417,122 @@ class Service:
 
         return r
 
+    @staticmethod
+    def atendimento_totalizar_profissionais(data_inicial, data_final):
+        if data_inicial > data_final:
+            raise ValueError("A data inicial deve ser anterior à data final")
 
+        profissionais = Service.profissional_listar()
+        horarios = {h.get_id(): h for h in Service.horario_listar()}
+
+        totais = {
+            p.get_id(): {
+                "Profissional": p.get_nome(),
+                "Atendimentos": 0
+            }
+            for p in profissionais
+        }
+
+        for atendimento in Service.atendimento_listar():
+            data = atendimento.get_data().date()
+
+            if data_inicial <= data <= data_final:
+                horario = horarios.get(atendimento.get_id_horario())
+
+                if horario is not None:
+                    id_profissional = horario.get_id_profissional()
+                    if id_profissional in totais:
+                        totais[id_profissional]["Atendimentos"] += 1
+
+        return list(totais.values())
+
+
+    @staticmethod
+    def atendimento_totalizar_servicos_profissional(id_profissional, data_inicial, data_final):
+        if data_inicial > data_final:
+            raise ValueError("A data inicial deve ser anterior à data final")
+
+        servicos = Service.servico_listar()
+        horarios = {h.get_id(): h for h in Service.horario_listar()}
+
+        totais = {
+            s.get_id(): {
+                "Serviço": s.get_descricao(),
+                "Quantidade": 0
+            }
+            for s in servicos
+        }
+
+        for atendimento in Service.atendimento_listar():
+            data = atendimento.get_data().date()
+
+            if data_inicial <= data <= data_final:
+                horario = horarios.get(atendimento.get_id_horario())
+
+                if horario is not None:
+                    if horario.get_id_profissional() == id_profissional:
+                        id_servico = horario.get_id_servico()
+                        if id_servico in totais:
+                            totais[id_servico]["Quantidade"] += 1
+
+        return list(totais.values())
+    
+    
+    @staticmethod
+    def horario_listar_para_registrar_atendimento(id_profissional):
+        horarios = Service.horario_listar_profissional(id_profissional)
+        atendimentos = Service.atendimento_listar()
+        ids_atendidos = {a.get_id_horario() for a in atendimentos}
+        agora = datetime.now()
+        resultado = []
+
+        for h in horarios:
+            if h.get_confirmado() \
+            and h.get_id_cliente() not in [None, 0] \
+            and h.get_data() <= agora \
+            and h.get_id() not in ids_atendidos:
+                resultado.append(h)
+
+        return resultado
+
+
+    @staticmethod
+    def atendimento_registrar(
+        id_horario,
+        id_profissional,
+        queixa_principal,
+        historico_saude,
+        avaliacao,
+        prescricao
+    ):
+        horario = Service.horario_listar_id(id_horario)
+
+        if horario is None:
+            raise ValueError("Horário não encontrado")
+
+        if horario.get_id_profissional() != id_profissional:
+            raise ValueError("Este horário não pertence a você")
+
+        if not horario.get_confirmado():
+            raise ValueError("O horário precisa estar confirmado")
+
+        if horario.get_id_cliente() in [None, 0]:
+            raise ValueError("Este horário não possui cliente")
+
+        for atendimento in Service.atendimento_listar():
+            if atendimento.get_id_horario() == id_horario:
+                raise ValueError("Este atendimento já foi registrado")
+
+        Service.atendimento_inserir(
+            horario.get_data(),
+            queixa_principal,
+            historico_saude,
+            avaliacao,
+            prescricao,
+            id_horario
+        )
+
+    
     @staticmethod
     def atendimento_listar_id(id):
         return AtendimentoDAO().listar_id(id)
@@ -402,8 +553,6 @@ class Service:
 
         AtendimentoDAO().atualizar(obj)
 
-
     @staticmethod
     def atendimento_excluir(id):
-
         AtendimentoDAO().excluir(id)

@@ -15,6 +15,9 @@ from templates.alterarsenhaui import AlterarSenhaUI
 from templates.listarhorariosnaoconfirmadoshojeui import ListarHorariosNaoConfirmadosHojeUI
 from templates.mostraragendasemanaui import MostrarAgendaSemanaUI
 from templates.listaragendaclienteui import ListarAgendaClienteUI
+from templates.registraratendimentoui import RegistrarAtendimentoUI
+from templates.totalizaratendimentosprofissionaisui import TotalizarAtendimentosProfissionaisUI
+from templates.totalizarmeusatendimentosui import TotalizarMeusAtendimentosUI
 from service import Service
 import streamlit as st
 from dao_sql.database import Database
@@ -36,7 +39,7 @@ class IndexUI:
     def menu_cliente():
         op = st.sidebar.selectbox(
             "Menu",
-            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Alterar Senha", "Agenda da Semana"]
+            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Alterar Senha"]
         )
 
         if op == "Meus Dados":
@@ -51,8 +54,6 @@ class IndexUI:
         if op == "Alterar Senha":
             AlterarSenhaUI.main()
 
-        if op == "AGENDA DA SEMANA":
-            MostrarAgendaSemanaUI.main()
 
 
     def menu_profissional():
@@ -63,6 +64,8 @@ class IndexUI:
                 "Abrir Minha Agenda",
                 "Minha Agenda",
                 "Confirmar Serviço",
+                "Registrar Atendimento",
+                "Totalizar Meus Atendimentos",
                 "Alterar Senha"
             ]
         )
@@ -78,7 +81,13 @@ class IndexUI:
 
         if op == "Confirmar Serviço":
             ConfirmarServicoUI.main()
-        
+
+        if op == "Registrar Atendimento":
+            RegistrarAtendimentoUI.main()
+
+        if op == "Totalizar Meus Atendimentos":
+            TotalizarMeusAtendimentosUI.main()
+
         if op == "Alterar Senha":
             AlterarSenhaUI.main()
 
@@ -91,7 +100,9 @@ class IndexUI:
                 "Horários",
                 "Profissionais",
                 "Horários não confirmados de hoje",
-                "Agenda de cliente",
+                "Agenda da Semana",
+                "Agenda de Cliente",
+                "Totalizar atendimentos dos profissionais",
                 "Alterar Senha"
             ]
         )
@@ -111,8 +122,14 @@ class IndexUI:
         if op == "Horários não confirmados de hoje":
             ListarHorariosNaoConfirmadosHojeUI.main()
 
-        if op == "Agenda de cliente":
+        if op == "Agenda da Semana":
+            MostrarAgendaSemanaUI.main()
+
+        if op == "Agenda de Cliente":
             ListarAgendaClienteUI.main()
+
+        if op == "Totalizar atendimentos dos profissionais":
+            TotalizarAtendimentosProfissionaisUI.main()
 
         if op == "Alterar Senha":
             AlterarSenhaUI.main()

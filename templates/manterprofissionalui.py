@@ -26,7 +26,7 @@ class ManterProfissionalUI:
         email = st.text_input("Informe o e-mail")
         especialidade = st.text_input("Informe a especialidade")
         senha = st.text_input("Informe a senha", type="password")
-        foto = st.file_uploader("ESCOLHA A FOTO DO PROFISSIONAL",
+        foto = st.file_uploader("Escolha a foto do profissional",
         type=["jpg", "jpeg", "png"], key="foto_profissional_novo")
         if foto:
             st.image(foto, width=150)
@@ -50,7 +50,7 @@ class ManterProfissionalUI:
             especialidade = st.text_input("Informe a nova especialidade", op.get_especialidade())
             senha = st.text_input("Nova senha", op.get_senha(), type="password")
             foto = st.file_uploader(
-            "ESCOLHA UMA NOVA FOTO",
+            "Escolha uma nova foto",
             type=["jpg", "jpeg", "png"],
             key="foto_profissional_atualizar")
             if foto:

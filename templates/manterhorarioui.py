@@ -6,8 +6,8 @@ from datetime import datetime
 
 class ManterHorarioUI:
     def main():
-        st.header("CADASTRO DE HORÁRIOS")
-        tab1, tab2, tab3, tab4 = st.tabs(["LISTAR", "INSERIR", "ATUALIZAR", "EXCLUIR"])
+        st.header("Cadastro de Horários")
+        tab1, tab2, tab3, tab4 = st.tabs(["Listar", "Inserir", "Atualizar", "Excluir"])
         with tab1: ManterHorarioUI.listar()
         with tab2: ManterHorarioUI.inserir()
         with tab3: ManterHorarioUI.atualizar()
@@ -26,7 +26,11 @@ class ManterHorarioUI:
                 if servico != None: servico = servico.get_descricao()
                 if profissional != None: profissional = profissional.get_nome()
                 dic.append({"id" : obj.get_id(), "data" : obj.get_data(),
-                "confirmado" : obj.get_confirmado(), "cliente" : cliente,
+                "situação": (
+                    "Confirmado" if obj.get_confirmado()
+                    else "Aguardando confirmação"
+                ),
+                "cliente" : cliente,
                 "serviço" : servico, "profissional" : profissional})
             df = pd.DataFrame(dic)
             st.dataframe(df)

@@ -23,11 +23,11 @@ class ListarHorariosNaoConfirmadosHojeUI:
             )
 
             dados.append({
-                "id": obj.get_id(),
-                "data e hora": obj.get_data().strftime("%d/%m/%Y %H:%M"),
-                "cliente": cliente.get_nome() if cliente is not None else "Não encontrado",
-                "serviço": servico.get_descricao() if servico is not None else "Não encontrado",
-                "profissional": profissional.get_nome() if profissional is not None else "Não encontrado"
+                "Id": obj.get_id(),
+                "Data e Hora": obj.get_data().strftime("%d/%m/%Y %H:%M"),
+                "Cliente": cliente.get_nome() if cliente is not None else "Não encontrado",
+                "Serviço": servico.get_descricao() if servico is not None else "Não encontrado",
+                "Profissional": profissional.get_nome() if profissional is not None else "Não encontrado"
             })
 
         st.dataframe(pd.DataFrame(dados))
