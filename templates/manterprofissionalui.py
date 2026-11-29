@@ -60,17 +60,16 @@ class ManterProfissionalUI:
             else:
                 st.write("Nenhuma foto cadastrada")
 
-            
-        if st.button("Atualizar"):
-            try:
-                imagem = foto.getvalue() if foto else None
-                id = op.get_id()
-                Service.profissional_atualizar(id, nome, email, especialidade, senha, imagem)
-                st.success("Profissional atualizado com sucesso")
-                time.sleep(2)
-                st.rerun()
-            except ValueError as erro:
-                st.error(str(erro))
+            if st.button("Atualizar"):
+                try:
+                    imagem = foto.getvalue() if foto else None
+                    id = op.get_id()
+                    Service.profissional_atualizar(id, nome, email, especialidade, senha, imagem)
+                    st.success("Profissional atualizado com sucesso")
+                    time.sleep(2)
+                    st.rerun()
+                except ValueError as erro:
+                    st.error(str(erro))
 
     def excluir():
         profissionais = Service.profissional_listar()

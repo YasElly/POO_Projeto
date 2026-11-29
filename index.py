@@ -18,6 +18,7 @@ from templates.listaragendaclienteui import ListarAgendaClienteUI
 from templates.registraratendimentoui import RegistrarAtendimentoUI
 from templates.totalizaratendimentosprofissionaisui import TotalizarAtendimentosProfissionaisUI
 from templates.totalizarmeusatendimentosui import TotalizarMeusAtendimentosUI
+from templates.historicoatendimentosclienteui import HistoricoAtendimentosClienteUI
 from service import Service
 import streamlit as st
 from dao_sql.database import Database
@@ -39,7 +40,7 @@ class IndexUI:
     def menu_cliente():
         op = st.sidebar.selectbox(
             "Menu",
-            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Alterar Senha"]
+            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Histórico de Atendimentos Realizados" "Alterar Senha"]
         )
 
         if op == "Meus Dados":
@@ -50,6 +51,9 @@ class IndexUI:
 
         if op == "Meus Serviços":
             MeusServicosUI.main()
+            
+        if op == "Histórico de Atendimentos":
+            HistoricoAtendimentosClienteUI.main()
         
         if op == "Alterar Senha":
             AlterarSenhaUI.main()
