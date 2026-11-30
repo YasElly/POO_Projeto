@@ -168,6 +168,14 @@ class Service:
                     "Serviço": servico.get_descricao() if servico else "Não encontrado",
                     "Profissional": profissional.get_nome() if profissional else "Não encontrado"
                 })
+
+        resultado.sort(
+            key=lambda h: datetime.strptime(
+                h["Data"] + " " + h["Hora"],
+                "%d/%m/%Y %H:%M"
+            )
+        )
+
         return resultado
     
     @staticmethod
@@ -416,6 +424,21 @@ class Service:
         r.sort(key=lambda obj: obj.get_data())
 
         return r
+
+
+    @staticmethod
+    def atendimento_listar_cliente(id_cliente):
+        horarios = {
+            h.get_id(): h
+            for h in Service.horario_listar_cliente(id_cliente)
+        }
+        resultado = []
+        for atendimento in Service.atendimento_listar():
+            horario = horarios.get(atendimento.get_id_horario())
+            if horario is not None:
+                resultado.append(atendimento)
+        resultado.sort(key=lambda obj: obj.get_data(), reverse=True)
+        return resultado
 
     @staticmethod
     def atendimento_totalizar_profissionais(data_inicial, data_final):
