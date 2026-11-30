@@ -40,7 +40,7 @@ class IndexUI:
     def menu_cliente():
         op = st.sidebar.selectbox(
             "Menu",
-            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Histórico de Atendimentos Realizados" "Alterar Senha"]
+            ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Histórico de Atendimentos Realizados", "Alterar Senha"]
         )
 
         if op == "Meus Dados":
@@ -152,6 +152,7 @@ class IndexUI:
 
         else:
             admin = st.session_state["usuario_nome"] == "admin"
+
 
             st.sidebar.write(
                 "Bem-vindo(a), " +
