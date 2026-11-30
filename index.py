@@ -52,12 +52,11 @@ class IndexUI:
         if op == "Meus Serviços":
             MeusServicosUI.main()
             
-        if op == "Histórico de Atendimentos":
+        if op == "Histórico de Atendimentos Realizados":
             HistoricoAtendimentosClienteUI.main()
         
         if op == "Alterar Senha":
             AlterarSenhaUI.main()
-
 
 
     def menu_profissional():
